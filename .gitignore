@@ -1,0 +1,6 @@
+# the app repository holds code and model weights only, never data
+*.csv
+*.mp3
+*.wav
+__pycache__/
+.venv/

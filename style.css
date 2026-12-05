@@ -1,0 +1,321 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400&display=swap');
+
+:root {
+    --bg: #141415;
+    --card: #19191b;
+    --raised: #232325;
+    --line: rgba(237, 237, 237, .08);
+    --t1: #ededed;
+    --t2: #a1a1a6;
+    --t3: #85858b;
+    --accent: #E3B341;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body,
+.stApp {
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+#MainMenu,
+footer,
+header[data-testid="stHeader"] {
+    visibility: hidden;
+    height: 0;
+}
+
+.block-container {
+    max-width: 1200px;
+    padding: 32px 32px 64px;
+}
+
+/* Streamlit styles markdown headings and paragraphs itself, so these rules must win */
+.stApp [data-testid="stMarkdownContainer"] * {
+    font-family: 'IBM Plex Sans', sans-serif !important;
+    letter-spacing: 0 !important;
+}
+
+.stApp [data-testid="stMarkdownContainer"] .pe-stat-value,
+.stApp [data-testid="stMarkdownContainer"] .pe-mono,
+.stApp [data-testid="stMarkdownContainer"] td.num {
+    font-family: 'IBM Plex Mono', monospace !important;
+}
+
+.stApp [data-testid="stMarkdownContainer"] td.urdu {
+    font-family: 'Noto Nastaliq Urdu', serif !important;
+}
+
+.stApp .pe-title {
+    font-size: 32px !important;
+    line-height: 1.15 !important;
+    font-weight: 500 !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+}
+
+.stApp .pe-sub {
+    font-size: 15px !important;
+    line-height: 22px !important;
+    color: var(--t2) !important;
+    margin: 0 0 32px !important;
+}
+
+.stApp .pe-h {
+    font-size: 14px !important;
+    line-height: 20px !important;
+    font-weight: 500 !important;
+    color: var(--t1) !important;
+    margin: 32px 0 12px !important;
+    padding: 0 !important;
+}
+
+.stApp .pe-cap {
+    font-size: 13px !important;
+    line-height: 20px !important;
+    color: var(--t3) !important;
+    margin: 12px 0 0 !important;
+}
+
+.stApp .pe-note {
+    font-size: 13px !important;
+    line-height: 20px !important;
+    color: var(--t3) !important;
+    margin: 8px 0 16px !important;
+}
+
+.pe-mono {
+    font-size: 13px;
+    color: var(--t1);
+    background: var(--raised);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.pe-empty {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    color: var(--t2);
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.pe-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 0 0 24px;
+}
+
+.pe-stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+}
+
+.pe-stat-label {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--t3);
+    margin-bottom: 12px;
+}
+
+.pe-stat-value {
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--t1);
+}
+
+.pe-strip {
+    display: flex;
+    gap: 1px;
+    height: 32px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.pe-tick {
+    flex: 1 1 0;
+    min-width: 1px;
+    border-radius: 1px;
+}
+
+.pe-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 12px 0 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--t2);
+}
+
+.pe-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: baseline;
+}
+
+.pe-table-wrap {
+    max-height: 480px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+table.pe-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.pe-table th {
+    position: sticky;
+    top: 0;
+    background: var(--raised);
+    color: var(--t3);
+    font-weight: 400;
+    font-size: 12px;
+    text-align: left;
+    padding: 8px 16px;
+    height: 36px;
+}
+
+.pe-table td {
+    padding: 8px 16px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+    color: var(--t1);
+}
+
+.pe-table td.num {
+    font-variant-numeric: tabular-nums;
+    color: var(--t2);
+    white-space: nowrap;
+}
+
+.pe-table td.urdu {
+    font-size: 16px;
+    line-height: 2;
+    direction: rtl;
+    text-align: right;
+    min-width: 320px;
+}
+
+.pe-table td:nth-child(3) {
+    white-space: nowrap;
+}
+
+.pe-table tr:hover td {
+    background: var(--raised);
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--card);
+    border: 1px solid var(--line) !important;
+    border-radius: 12px;
+}
+
+[data-testid="stFileUploader"] section {
+    background: var(--card);
+    border: 1px dashed rgba(237, 237, 237, .2);
+    border-radius: 12px;
+    transition: border-color .16s var(--ease);
+}
+
+[data-testid="stFileUploader"] section:hover {
+    border-color: var(--accent);
+}
+
+/* selected emotions: quiet tags, the amber accent stays for focus and hover */
+[data-testid="stMultiSelectTagsContainer"] span {
+    background-color: var(--raised) !important;
+    color: var(--t1) !important;
+    border-radius: 6px;
+}
+
+[data-testid="stMultiSelectTagsContainer"] svg {
+    fill: var(--t3);
+}
+
+.stDownloadButton {
+    margin-top: 16px;
+}
+
+.stButton>button,
+.stDownloadButton>button {
+    background: #ededed;
+    color: #141415;
+    border: 0;
+    border-radius: 8px;
+    height: 40px;
+    padding: 0 20px;
+    font-weight: 500;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+    transition: background-color .16s var(--ease), transform .16s var(--ease);
+}
+
+.stButton>button:hover,
+.stDownloadButton>button:hover {
+    background: #fff;
+    color: #141415;
+}
+
+.stButton>button:active,
+.stDownloadButton>button:active {
+    transform: scale(.98);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+    .block-container {
+        padding: 24px 16px 48px;
+    }
+
+    .pe-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* phone: keep the transcript readable, hide the number and confidence columns */
+    .pe-table th:nth-child(1),
+    .pe-table td:nth-child(1),
+    .pe-table th:nth-child(4),
+    .pe-table td:nth-child(4) {
+        display: none;
+    }
+
+    .pe-table th,
+    .pe-table td {
+        padding: 8px;
+    }
+
+    .pe-table td.urdu {
+        min-width: 160px;
+    }
+
+    .stApp .pe-title {
+        font-size: 28px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
